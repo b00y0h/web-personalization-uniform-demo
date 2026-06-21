@@ -6,7 +6,7 @@ import {
   CANVAS_DRAFT_STATE,
   CANVAS_PUBLISHED_STATE,
 } from "@uniformdev/canvas";
-import { Composition, Slot } from "@uniformdev/canvas-react";
+import { UniformComposition, UniformSlot } from "@uniformdev/canvas-react";
 import { canvasClient } from "lib/canvasClient";
 import { resolveRenderer } from "../components";
 
@@ -28,11 +28,11 @@ export default function Home({
         <meta name="description" content="Bear University"></meta>
       </Head>
       <div>
-        <Composition data={composition} resolveRenderer={resolveRenderer}>
-          <Slot name="header" />
-          <Slot name="content" />
-          <Slot name="footer" />
-        </Composition>
+        <UniformComposition data={composition} resolveRenderer={resolveRenderer}>
+          <UniformSlot name="header" />
+          <UniformSlot name="content" />
+          <UniformSlot name="footer" />
+        </UniformComposition>
         {preview && (
           <PreviewDevPanel preview={preview} composition={composition} />
         )}

@@ -1,18 +1,10 @@
-import useLivePreviewNextStaticProps from '../useLivePreviewNextStaticProps';
-import getConfig from 'next/config';
 import PreviewSwitch from './PreviewSwitch/PreviewSwitch';
 import { RootComponentInstance } from '@uniformdev/canvas';
 
-function PreviewEnabler({ preview, composition }: { preview?: boolean; composition: RootComponentInstance }) {
-  const {
-    serverRuntimeConfig: { projectId },
-  } = getConfig();
-
-  useLivePreviewNextStaticProps({
-    compositionId: composition?._id,
-    projectId: projectId,
-  });
-
+// Live updates while editing in the Uniform Canvas editor are now handled
+// automatically by <UniformComposition />, so no explicit composition-event
+// hook is required here anymore.
+function PreviewEnabler({ preview }: { preview?: boolean; composition: RootComponentInstance }) {
   return preview ? <PreviewSwitch previewing={preview} /> : null;
 }
 

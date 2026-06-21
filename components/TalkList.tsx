@@ -1,9 +1,26 @@
 import React from "react";
-import { ComponentProps, Slot } from "@uniformdev/canvas-react";
+import {
+  ComponentProps,
+  UniformSlot,
+  UniformSlotWrapperComponentProps,
+} from "@uniformdev/canvas-react";
 
 export type TalkListProps = ComponentProps<{
   title: string;
 }>;
+
+const TalksWrapper = ({ items }: UniformSlotWrapperComponentProps) => (
+  <>
+    {items.map((child, index) => (
+      <div
+        key={index}
+        className="w-full md:w-1/3 p-6 flex flex-col flex-grow flex-shrink"
+      >
+        {child}
+      </div>
+    ))}
+  </>
+);
 
 function TalkList({ title }: TalkListProps) {
   return (
@@ -14,13 +31,7 @@ function TalkList({ title }: TalkListProps) {
             className="w-full my-2 text-5xl font-bold leading-tight text-center text-gray-800"
             dangerouslySetInnerHTML={{ __html: title }}
           />
-          <Slot name="talks">
-            {({ child, key }) => (
-              <div key={key} className="w-full md:w-1/3 p-6 flex flex-col flex-grow flex-shrink">
-                {child}
-              </div>
-            )}
-          </Slot>
+          <UniformSlot name="talks" wrapperComponent={TalksWrapper} />
         </div>
       </section>
     </fieldset>
